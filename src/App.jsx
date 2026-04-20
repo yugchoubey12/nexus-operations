@@ -12,38 +12,35 @@ export default function App() {
   const [consultOpen, setConsultOpen] = useState(false)
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false)
 
-  // Sync isDark to <html class="dark"> so Tailwind dark: utilities work everywhere
+  // Toggle <html class="dark"> so Tailwind dark: utilities fire globally
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark)
   }, [isDark])
 
-  const scrollToServices = () => {
-    const el = document.getElementById('services')
-    if (el) window.scrollTo({ top: el.offsetTop - 64, behavior: 'smooth' })
+  const scrollTo = (id) => {
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
-    <div className={`
-      min-h-screen transition-colors duration-300
-      ${isDark ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}
-    `}>
+    <div className="min-h-screen transition-colors duration-300
+                    bg-white text-slate-900
+                    dark:bg-slate-900 dark:text-slate-100">
       <Navbar
         isDark={isDark}
         setIsDark={setIsDark}
-        onConsult={() => setConsultOpen(true)}
+        onServices={() => scrollTo('services')}
+        onESG={() => scrollTo('esg')}
         onCaseStudies={() => setCaseStudiesOpen(true)}
-        onServices={scrollToServices}
+        onContact={() => setConsultOpen(true)}
+        onConsult={() => setConsultOpen(true)}
       />
-
       <main>
-        {/* Hero expects "dark" not "isDark" */}
-        <Hero dark={isDark} onConsult={() => setConsultOpen(true)} />
+        <Hero isDark={isDark} onConsult={() => setConsultOpen(true)} />
         <BentoGrid isDark={isDark} />
         <ESGSimulator isDark={isDark} />
       </main>
-
       <Footer isDark={isDark} />
-
       <ConsultationModal
         isOpen={consultOpen}
         onClose={() => setConsultOpen(false)}
