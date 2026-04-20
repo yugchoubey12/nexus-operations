@@ -123,7 +123,7 @@ function CaseCard({ study, dark, index }) {
 }
 
 // ── Modal ─────────────────────────────────────────────────────────────────────
-export default function CaseStudiesModal({ isOpen, onClose, dark }) {
+export default function CaseStudiesModal({ isOpen, onClose, isDark: dark }) {
     return (
         <AnimatePresence>
             {isOpen && (
