@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-slate-50 text-slate-900 antialiased overflow-x-hidden; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-slate-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+  input[type='range'] { -webkit-appearance: none; appearance: none; }
+}
+
+@layer components {
+  .gradient-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(90deg, #00FF9C, #50C8FF);
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-3 px-8 py-4 rounded-lg
+           bg-emerald-400 text-slate-900 font-bold tracking-wider uppercase
+           transition-all duration-300 cursor-pointer border-none;
+    box-shadow: 0 0 28px rgba(0,255,156,0.45), 0 4px 16px rgba(0,255,156,0.25);
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .btn-primary:hover {
+    @apply bg-emerald-500;
+    box-shadow: 0 0 48px rgba(0,255,156,0.55), 0 8px 32px rgba(0,255,156,0.30);
+    transform: translateY(-2px);
+  }
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 transition-all duration-300;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+    @apply -translate-y-1 border-slate-300;
+  }
+}
